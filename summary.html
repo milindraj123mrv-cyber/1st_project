@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio Summary — Milind Raj Vardhan | NIT Patna</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f14' stroke='%232dd4bf' stroke-width='4'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Arial,sans-serif' font-size='22' font-weight='700' fill='%232dd4bf'%3EMRV%3C/text%3E%3C/svg%3E" />
+  <meta
+    name="description"
+    content="Printable visual summary template of Milind Raj Vardhan's education, scores, clubs, skills, and projects."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --font-display: "Space Grotesk", system-ui, sans-serif;
+      --font-body: "Inter", system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --bg: #0b0f14;
+      --sheet: #111822;
+      --card: #16202c;
+      --text: #edf2f7;
+      --text-secondary: #9fb0c4;
+      --text-muted: #708299;
+      --border: rgba(148, 163, 184, 0.16);
+      --accent: #2dd4bf;
+      --accent-soft: rgba(45, 212, 191, 0.12);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --blue: #60a5fa;
+      --blue-soft: rgba(96, 165, 250, 0.14);
+      --emerald: #34d399;
+      --emerald-soft: rgba(52, 211, 153, 0.14);
+      --violet: #a78bfa;
+      --violet-soft: rgba(167, 139, 250, 0.14);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      background:
+        radial-gradient(ellipse 65% 55% at 15% 10%, rgba(45, 212, 191, 0.12), transparent 65%),
+        radial-gradient(ellipse 60% 50% at 85% 90%, rgba(96, 165, 250, 0.11), transparent 65%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 48px;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 15, 20, 0.86);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 15px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 500;
+      transition: all 180ms ease;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #042f2e;
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      background: #14b8a6;
+      color: #042f2e;
+    }
+
+    .sheet {
+      max-width: 980px;
+      margin: 28px auto 0;
+      padding: 34px;
+      border-radius: 22px;
+      border: 1px solid var(--border);
+      background: var(--sheet);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    /* Profile Header */
+    .profile-head {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 26px;
+      align-items: center;
+      padding-bottom: 26px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .avatar-box {
+      position: relative;
+      width: 140px;
+      height: 140px;
+    }
+
+    .avatar-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 18%;
+      border-radius: 20px;
+      border: 2px solid var(--accent);
+      display: block;
+    }
+
+    .mrv-chip {
+      position: absolute;
+      right: -8px;
+      bottom: -8px;
+      padding: 4px 10px;
+      border-radius: 10px;
+      background: #0b0f14;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin: 0 0 6px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 3.6vw, 2.5rem);
+      line-height: 1.1;
+    }
+
+    .lead {
+      margin: 0 0 12px;
+      font-size: 0.96rem;
+      color: var(--text-secondary);
+    }
+
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+    }
+
+    .pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Section Block */
+    .block-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 14px;
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+    }
+
+    .block-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .summary-bio {
+      margin: 0;
+      padding: 16px 20px;
+      border-left: 3px solid var(--blue);
+      border-radius: 0 12px 12px 0;
+      background: var(--card);
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+
+    /* Academic Cards with Photos */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .edu-card {
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .edu-media {
+      height: 126px;
+      background: #0b0f14;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .edu-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .edu-media.contain img {
+      object-fit: contain;
+      background: #ffffff;
+    }
+
+    .edu-media.split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--border);
+    }
+
+    .edu-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+
+    .score-badge {
+      align-self: flex-start;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      margin-bottom: 4px;
+    }
+
+    .edu-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+    }
+
+    .edu-sub {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .edu-meta {
+      margin: auto 0 0;
+      padding-top: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    /* Clubs Grid with Logos */
+    .clubs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .club-card {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      padding: 18px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--card);
+    }
+
+    .club-logo {
+      width: 72px;
+      height: 72px;
+      flex-shrink: 0;
+      object-fit: contain;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      padding: 6px;
+      background: #000000;
+    }
+
+    .club-logo.round {
+      border-radius: 50%;
+      background: #ffffff;
+      object-fit: cover;
+      padding: 0;
+    }
+
+    .club-card h3 {
+      margin: 0 0 3px;
+      font-family: var(--font-display);
+      font-size: 1rem;
+    }
+
+    .club-role {
+      margin: 0 0 6px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--amber);
+    }
+
+    .club-desc {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    /* Skills Pills */
+    .skill-groups {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .skill-group {
+      padding: 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--card);
+    }
+
+    .skill-group h3 {
+      margin: 0 0 10px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--amber);
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: var(--text);
+    }
+
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .proj-card {
+      padding: 18px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .proj-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .proj-cat {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--violet);
+      background: var(--violet-soft);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .proj-card h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.04rem;
+    }
+
+    .proj-card p {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      flex: 1;
+    }
+
+    .proj-link {
+      align-self: flex-start;
+      margin-top: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .proj-link:hover { text-decoration: underline; }
+
+    .sheet-footer {
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 780px) {
+      .sheet {
+        margin: 16px 12px 0;
+        padding: 20px;
+      }
+
+      .profile-head {
+        grid-template-columns: 1fr;
+        text-align: center;
+        justify-items: center;
+      }
+
+      .meta-pills { justify-content: center; }
+      .edu-grid, .clubs-grid, .skill-groups, .projects-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      .topbar { display: none !important; }
+      body {
+        background: #ffffff;
+        color: #0f172a;
+        padding: 0;
+      }
+      .sheet {
+        margin: 0;
+        padding: 18px;
+        border: 0;
+        box-shadow: none;
+        background: #ffffff;
+        gap: 18px;
+      }
+      .summary-bio, .edu-card, .club-card, .skill-group, .proj-card, .pill {
+        background: #f8fafc;
+        border-color: #cbd5e1;
+        color: #0f172a;
+      }
+      .lead, .edu-sub, .club-desc, .proj-card p, .edu-meta, .sheet-footer {
+        color: #334155;
+      }
+      .tag {
+        background: #ffffff;
+        border-color: #cbd5e1;
+        color: #0f172a;
+      }
+      .mrv-chip {
+        background: #ffffff;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="btn">&larr; Back to Portfolio</a>
+      <span style="font-family:var(--font-mono);font-size:0.76rem;color:var(--text-muted);">
+        Portfolio Summary Sheet &middot; MRV
+      </span>
+      <button type="button" class="btn btn-primary" id="print-btn">Print / Save PDF</button>
+    </div>
+  </header>
+
+  <main class="sheet">
+    <!-- Profile Header -->
+    <section class="profile-head">
+      <div class="avatar-box">
+        <img src="assets/profile.jpg" alt="Milind Raj Vardhan" />
+        <span class="mrv-chip">MRV</span>
+      </div>
+      <div>
+        <p class="kicker">Portfolio Summary Template &middot; NIT Patna</p>
+        <h1>Milind Raj Vardhan</h1>
+        <p class="lead">
+          1st-Year Student &middot; <strong>5-Year Dual Degree in Chemical Science &amp; Technology</strong> (2026&ndash;2031) at National Institute of Technology Patna &middot; Originally from Aligarh, Uttar Pradesh.
+        </p>
+        <div class="meta-pills">
+          <a class="pill" href="mailto:milindraj123mrv@gmail.com">milindraj123mrv@gmail.com</a>
+          <a class="pill" href="https://github.com/milindraj123mrv-cyber" target="_blank" rel="noopener noreferrer">GitHub: @milindraj123mrv-cyber</a>
+          <a class="pill" href="https://www.linkedin.com/in/milindrv/" target="_blank" rel="noopener noreferrer">LinkedIn: in/milindrv</a>
+          <a class="pill" href="https://www.instagram.com/milind.rv77/" target="_blank" rel="noopener noreferrer">Instagram: @milind.rv77</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Summary Overview -->
+    <section>
+      <h2 class="block-title">
+        <span class="block-dot" style="background:var(--blue)"></span>
+        Summary
+      </h2>
+      <p class="summary-bio">
+        Completed High School from <strong>Kendriya Vidyalaya, Aligarh (94.4%)</strong> and Intermediate from <strong>DSBM Senior Secondary School, Aligarh (89.4%)</strong> with Computer Science as 5th subject, where I built a <strong>Marriage Bureau Management System</strong> in <strong>Python &amp; MySQL</strong>. Secured a seat at <strong>NIT Patna</strong> in the <strong>5-year Dual Degree Chemical Science &amp; Technology</strong> branch (<strong>7.95 CGPA in 1st Semester</strong>), studying core chemistry, chemical processes, materials science, thermodynamics, and analytical techniques. Outside coursework, I have learned <strong>C, HTML, CSS, and JavaScript</strong>, and I am an active member of <strong>Team Native (App Development)</strong> in the <strong>Web &amp; Coding Club</strong> and <strong>Sankalp (NSS NIT Patna)</strong>.
+      </p>
+    </section>
+
+    <!-- Education with Campus & School Photos -->
+    <section>
+      <h2 class="block-title">
+        <span class="block-dot" style="background:var(--emerald)"></span>
+        Education &amp; Campuses
+      </h2>
+      <div class="edu-grid">
+        <article class="edu-card">
+          <div class="edu-media split">
+            <img src="assets/nit-patna-heritage.jpg" alt="NIT Patna Main Campus" />
+            <img src="assets/nit-patna-bihta.jpg" alt="NIT Patna Bihta Campus" />
+          </div>
+          <div class="edu-body">
+            <span class="score-badge">Sem 1 &middot; 7.95 CGPA</span>
+            <h3 class="edu-title">NIT Patna</h3>
+            <p class="edu-sub">Chemical Science &amp; Technology (5-Year Dual Degree)</p>
+            <p class="edu-meta">2026 &ndash; 2031 &middot; Patna, Bihar</p>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">
+              <a href="https://youtu.be/o-DUdfXdCec?si=ragyKhfVP40dx6bT" target="_blank" rel="noopener noreferrer" class="pill" style="color:var(--emerald);border-color:rgba(52,211,153,0.35);">&#9654; Ashok Rajpath Tour</a>
+              <a href="https://youtu.be/1v6uHRjbPaE?si=WKBpbDno348I_d4_" target="_blank" rel="noopener noreferrer" class="pill" style="color:var(--emerald);border-color:rgba(52,211,153,0.35);">&#9654; Bihta Campus Tour</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="edu-card">
+          <div class="edu-media contain">
+            <img src="assets/dsbm-aligarh.jpg" alt="DSBM Senior Secondary School, Aligarh" />
+          </div>
+          <div class="edu-body">
+            <span class="score-badge">89.4%</span>
+            <h3 class="edu-title">DSBM Sr. Sec. School</h3>
+            <p class="edu-sub">Intermediate &middot; Computer Science (5th Subject)</p>
+            <p class="edu-meta">Aligarh, Uttar Pradesh</p>
+          </div>
+        </article>
+
+        <article class="edu-card">
+          <div class="edu-media">
+            <img src="assets/kv-aligarh.jpg" alt="PM Shri Kendriya Vidyalaya, Aligarh" />
+          </div>
+          <div class="edu-body">
+            <span class="score-badge">94.4%</span>
+            <h3 class="edu-title">Kendriya Vidyalaya</h3>
+            <p class="edu-sub">High School Education</p>
+            <p class="edu-meta">Aligarh, Uttar Pradesh</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Clubs & Logos -->
+    <section>
+      <h2 class="block-title">
+        <span class="block-dot" style="background:var(--amber)"></span>
+        Clubs &amp; Initiatives at NIT Patna
+      </h2>
+      <div class="clubs-grid">
+        <article class="club-card">
+          <img src="assets/wcc-logo.png" alt="Web and Coding Club Logo" class="club-logo" />
+          <div>
+            <h3>Web &amp; Coding Club</h3>
+            <p class="club-role">Member &middot; Team Native (App Development)</p>
+            <p class="club-desc">
+              Part of Team Native, which primarily works on app development, while also continuing to grow web development skills alongside peers and seniors.
+            </p>
+          </div>
+        </article>
+
+        <article class="club-card">
+          <img src="assets/sankalp-logo.jpg" alt="Sankalp — Ghar Ghar Shiksha Ka Logo" class="club-logo round" />
+          <div>
+            <h3>Sankalp (Ghar Ghar Shiksha Ka)</h3>
+            <p class="club-role" style="color:var(--emerald)">Member &middot; NSS Unit, NIT Patna</p>
+            <p class="club-desc">
+              Student-run social initiative fighting illiteracy via free foundational classes (Class 1&ndash;10), stationery support, PTMs, and cultural events for underprivileged children.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Skills Snapshot -->
+    <section>
+      <h2 class="block-title">
+        <span class="block-dot" style="background:var(--accent)"></span>
+        Skills &amp; Academics
+      </h2>
+      <div class="skill-groups">
+        <div class="skill-group">
+          <h3>Learned Technologies</h3>
+          <div class="tag-row">
+            <span class="tag">C Language</span>
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">Python</span>
+            <span class="tag">MySQL</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <h3>Currently Learning</h3>
+          <div class="tag-row">
+            <span class="tag">App Development</span>
+            <span class="tag">Web Development</span>
+            <span class="tag">Git &amp; GitHub</span>
+            <span class="tag">VS Code</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <h3>Core Degree Branch</h3>
+          <div class="tag-row">
+            <span class="tag">Chemical Science &amp; Tech</span>
+            <span class="tag">Thermodynamics</span>
+            <span class="tag">Materials &amp; Lab Work</span>
+            <span class="tag">Engg. Maths</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Achievements & Fest Wins -->
+    <section>
+      <h2 class="block-title">
+        <span class="block-dot" style="background:var(--amber)"></span>
+        Achievements &amp; Highlights
+      </h2>
+      <div class="projects-grid">
+        <article class="proj-card">
+          <div class="proj-head">
+            <span class="proj-cat" style="color:var(--amber);background:var(--amber-soft)">1st Prize &middot; Team Avengers</span>
+            <span style="font-family:var(--font-mono);font-size:0.7rem;color:var(--text-muted)">30 Sep 2026</span>
+          </div>
+          <h3>Mehfil-e-Bollywood Winner (NIT Patna)</h3>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:4px 0;">
+            <img src="assets/mehfil-e-bollywood/mehfil-02.jpg" alt="Team Avengers with medals" style="width:100%;height:76px;object-fit:cover;border-radius:8px;border:1px solid var(--border);" />
+            <img src="assets/mehfil-e-bollywood/mehfil-03.jpg" alt="Medal ceremony" style="width:100%;height:76px;object-fit:cover;border-radius:8px;border:1px solid var(--border);" />
+            <img src="assets/mehfil-e-bollywood/mehfil-01.jpg" alt="Mehfil-e-Bollywood poster" style="width:100%;height:76px;object-fit:contain;background:#141010;border-radius:8px;border:1px solid var(--border);" />
+          </div>
+          <p>
+            Participated with Team Avengers in Natvansh (Drama Club, NIT Patna)&rsquo;s Mehfil-e-Bollywood event at PMC outside Ganga Hostel and won <strong>1st Prize &amp; gold medals</strong>.
+          </p>
+        </article>
+
+        <article class="proj-card">
+          <div class="proj-head">
+            <span class="proj-cat" style="color:var(--emerald);background:var(--emerald-soft)">21 Certificates</span>
+            <span style="font-family:var(--font-mono);font-size:0.7rem;color:var(--text-muted)">School Years</span>
+          </div>
+          <h3>School Certificates &amp; Awards</h3>
+          <p>
+            <strong>Kendriya Vidyalaya, Aligarh (19 Certificates):</strong> Classes I&ndash;VI &amp; X including 2&times; LIC Student of the Year (2014 &amp; 2018), Amar Ujala Bhavishya Jyoti (2023), NGO Awareness Volunteer, and 1st/2nd/3rd prizes in Drawing, Craft, Writing, Essay &amp; Sports.<br />
+            <strong>DSBM Sr. Sec. School, Aligarh (2 Certificates):</strong> 3rd Position in Class XI (PCM) &amp; India Post Letter Writing Competition (Oct 2023).
+          </p>
+          <a href="index.html#journey" class="proj-link">Browse All Certificates &rarr;</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Projects Summary -->
+    <section>
+      <h2 class="block-title">
+        <span class="block-dot" style="background:var(--violet)"></span>
+        Projects Built
+      </h2>
+      <div class="projects-grid">
+        <article class="proj-card">
+          <div class="proj-head">
+            <span class="proj-cat">Python &amp; SQL</span>
+            <span style="font-family:var(--font-mono);font-size:0.7rem;color:var(--text-muted)">Intermediate CS</span>
+          </div>
+          <h3>Marriage Bureau Management System</h3>
+          <p>
+            Menu-driven CLI application connecting Python to 4 normalized MySQL tables (<code>info1</code>, <code>info2</code>, <code>info3</code>, <code>pass</code>) with Admin view/delete, User login &amp; matching, CSV seeding (20 starter profiles), Pickle admin storage, and Sign-Up auto-increment.
+          </p>
+          <a href="marriage-bureau.html" class="proj-link">Run Online Simulator &rarr;</a>
+        </article>
+
+        <article class="proj-card">
+          <div class="proj-head">
+            <span class="proj-cat">Web Dev</span>
+            <span style="font-family:var(--font-mono);font-size:0.7rem;color:var(--text-muted)">2026 &middot; NIT Patna</span>
+          </div>
+          <h3>Personal Developer Portfolio</h3>
+          <p>
+            Responsive portfolio built purely with HTML, CSS, and JavaScript featuring a rotatable 3D profile card with blinking photo, chemical reaction theme switch, rain/storm/flood/sun/arrow transitions, FX ON/OFF toggle, FormSubmit contact form, school certificates gallery, Mehfil-e-Bollywood photos, and this printable summary sheet.
+          </p>
+          <a href="index.html" class="proj-link">Open Portfolio &rarr;</a>
+        </article>
+      </div>
+    </section>
+
+    <footer class="sheet-footer">
+      <span>Milind Raj Vardhan (MRV) &middot; NIT Patna</span>
+      <span>Built with HTML, CSS &amp; JavaScript</span>
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById("print-btn").addEventListener("click", () => {
+      window.print();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marriage Bureau Online Demo — Milind Raj Vardhan</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f14' stroke='%232dd4bf' stroke-width='4'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Arial,sans-serif' font-size='22' font-weight='700' fill='%232dd4bf'%3EMRV%3C/text%3E%3C/svg%3E" />
+  <meta
+    name="description"
+    content="Interactive browser-based simulation of Milind Raj Vardhan's Intermediate Python &amp; MySQL Marriage Bureau Management System."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --font-display: "Space Grotesk", system-ui, sans-serif;
+      --font-body: "Inter", system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --bg: #0b0f14;
+      --surface: #121a24;
+      --surface-alt: #0f151d;
+      --terminal-bg: #08121a;
+      --text: #edf2f7;
+      --text-secondary: #9fb0c4;
+      --text-muted: #708299;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(45, 212, 191, 0.44);
+      --accent: #2dd4bf;
+      --accent-ink: #042f2e;
+      --accent-soft: rgba(45, 212, 191, 0.12);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --danger: #f87171;
+      --ok: #34d399;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 15, 20, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .title-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .back-link {
+      padding: 7px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      transition: border-color 180ms ease, color 180ms ease;
+    }
+
+    .back-link:hover {
+      border-color: var(--border-strong);
+      color: var(--accent);
+    }
+
+    .app-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+    }
+
+    .app-sub {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: all 180ms ease;
+    }
+
+    .btn:hover {
+      border-color: var(--border-strong);
+      color: var(--accent);
+    }
+
+    .btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 600;
+    }
+
+    .btn-warn:hover {
+      border-color: rgba(245, 158, 11, 0.55);
+      color: var(--amber);
+    }
+
+    .layout {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 22px 20px 36px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 310px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .window {
+      border-radius: 16px;
+      border: 1px solid var(--border-strong);
+      background: var(--terminal-bg);
+      overflow: hidden;
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.48);
+    }
+
+    .window-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+    }
+
+    .dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+    .dot.r { background: #ef4444; }
+    .dot.y { background: #f59e0b; }
+    .dot.g { background: #22c55e; }
+
+    .terminal-output {
+      height: 500px;
+      overflow-y: auto;
+      padding: 18px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      line-height: 1.58;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: #dbeafe;
+    }
+
+    .line-accent { color: var(--accent); }
+    .line-amber { color: var(--amber); }
+    .line-ok { color: var(--ok); }
+    .line-err { color: var(--danger); }
+    .line-muted { color: #64748b; }
+    .line-input { color: #fde68a; }
+
+    .terminal-form {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      background: #0b1620;
+    }
+
+    .prompt-label {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--amber);
+      white-space: nowrap;
+      max-width: 48%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .terminal-input {
+      flex: 1;
+      min-width: 0;
+      border: 0;
+      outline: none;
+      background: transparent;
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      color: #f8fafc;
+    }
+
+    .send-btn {
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    .send-btn:hover {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .quick-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 16px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    .quick-btn {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+    }
+
+    .quick-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--accent);
+    }
+
+    /* Side Info Panel */
+    .side-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .info-card {
+      padding: 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .info-card h2 {
+      margin: 0 0 8px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+
+    .info-card p {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .cred-list {
+      margin: 8px 0 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+    }
+
+    .cred-list code {
+      color: var(--amber);
+      background: var(--amber-soft);
+      padding: 1px 6px;
+      border-radius: 5px;
+    }
+
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      padding: 5px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .stat-row:last-child { border-bottom: 0; }
+    .stat-val { color: var(--accent); font-weight: 600; }
+
+    /* Live MySQL Tables View */
+    .db-view {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .db-view[hidden] { display: none; }
+    .window[hidden] { display: none; }
+
+    .db-card {
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    .db-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+    }
+
+    .db-name { color: var(--accent); font-weight: 600; }
+    .db-count { color: var(--text-muted); font-size: 0.74rem; }
+
+    .table-wrap {
+      overflow-x: auto;
+      max-height: 290px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    th {
+      position: sticky;
+      top: 0;
+      background: #16202c;
+      color: var(--amber);
+      font-weight: 600;
+    }
+
+    tbody tr:hover td {
+      background: rgba(45, 212, 191, 0.06);
+    }
+
+    .notice {
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      background: var(--amber-soft);
+      font-size: 0.78rem;
+      color: #fde68a;
+    }
+
+    @media (max-width: 920px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .terminal-output {
+        height: 410px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="title-group">
+        <a href="index.html#projects" class="back-link">&larr; Portfolio</a>
+        <div>
+          <h1 class="app-title">Marriage Bureau Management System</h1>
+          <p class="app-sub">Online Browser Simulation &middot; Python &amp; MySQL (mrv2) &middot; Intermediate CS Project</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" class="btn active" id="tab-cli">CLI Simulator</button>
+        <button type="button" class="btn" id="tab-db">Live MySQL Tables</button>
+        <button type="button" class="btn btn-warn" id="reset-db-btn">Reset Sample DB</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- Left Column: Interactive CLI Terminal -->
+    <section class="window" id="cli-view" aria-label="Interactive Marriage Bureau terminal">
+      <div class="window-bar">
+        <div class="dots" aria-hidden="true">
+          <span class="dot r"></span>
+          <span class="dot y"></span>
+          <span class="dot g"></span>
+        </div>
+        <span>Marriage_Bureau.py &mdash; Interactive Web Runtime</span>
+        <span id="state-pill">MENU</span>
+      </div>
+
+      <div class="terminal-output" id="output" role="log" aria-live="polite"></div>
+
+      <div class="quick-bar" id="quick-bar">
+        <button type="button" class="quick-btn" data-quick="1">1 &middot; Admin</button>
+        <button type="button" class="quick-btn" data-quick="2">2 &middot; User Login</button>
+        <button type="button" class="quick-btn" data-quick="3">3 &middot; Sign Up</button>
+        <button type="button" class="quick-btn" data-quick="4">4 &middot; Help</button>
+        <button type="button" class="quick-btn" data-quick="__MENU__">Main Menu</button>
+        <button type="button" class="quick-btn" data-quick="__CLEAR__">Clear</button>
+      </div>
+
+      <form class="terminal-form" id="terminal-form" autocomplete="off">
+        <label class="prompt-label" for="terminal-input" id="prompt-label">Enter choice :</label>
+        <input
+          type="text"
+          id="terminal-input"
+          class="terminal-input"
+          placeholder="Type input and press Enter..."
+          autofocus
+        />
+        <button type="submit" class="send-btn">Enter ↵</button>
+      </form>
+    </section>
+
+    <!-- Alternate View: Live Simulated MySQL Tables -->
+    <section class="db-view" id="db-view" hidden aria-label="Simulated MySQL tables">
+      <div class="db-card">
+        <div class="db-card-head">
+          <span class="db-name">TABLE: info1</span>
+          <span class="db-count" id="count-info1">0 rows</span>
+        </div>
+        <div class="table-wrap"><table id="table-info1"></table></div>
+      </div>
+
+      <div class="db-card">
+        <div class="db-card-head">
+          <span class="db-name">TABLE: info2</span>
+          <span class="db-count" id="count-info2">0 rows</span>
+        </div>
+        <div class="table-wrap"><table id="table-info2"></table></div>
+      </div>
+
+      <div class="db-card">
+        <div class="db-card-head">
+          <span class="db-name">TABLE: info3</span>
+          <span class="db-count" id="count-info3">0 rows</span>
+        </div>
+        <div class="table-wrap"><table id="table-info3"></table></div>
+      </div>
+
+      <div class="db-card">
+        <div class="db-card-head">
+          <span class="db-name">TABLE: pass</span>
+          <span class="db-count" id="count-pass">0 rows</span>
+        </div>
+        <div class="table-wrap"><table id="table-pass"></table></div>
+      </div>
+    </section>
+
+    <!-- Right Column: Demo Guide & Live DB Stats -->
+    <aside class="side-panel">
+      <div class="info-card">
+        <h2>About This Online Run</h2>
+        <p>
+          Browsers cannot connect directly to a local MySQL server, so this page faithfully simulates the exact
+          <strong>Marriage_Bureau.py</strong> CLI workflow and all 4 <strong>mrv2</strong> relational tables using
+          browser <code>localStorage</code>.
+        </p>
+      </div>
+
+      <div class="info-card">
+        <h2>Demo Login Credentials</h2>
+        <p style="margin-bottom:6px;">Try Option <strong>1</strong> (Admin) with public demo credentials:</p>
+        <ul class="cred-list">
+          <li>Admin ID: <code>10001</code></li>
+          <li>Admin Name: <code>admin</code></li>
+          <li>Password: <code>demo123</code></li>
+        </ul>
+        <p style="margin-top:12px;margin-bottom:6px;">Or Option <strong>2</strong> (Existing User):</p>
+        <ul class="cred-list">
+          <li>User ID: <code>11110</code> &middot; Pass: <code>Yara</code></li>
+          <li>User ID: <code>11112</code> &middot; Pass: <code>Sina</code></li>
+          <li>User ID: <code>11113</code> &middot; Pass: <code>Alhg</code></li>
+        </ul>
+      </div>
+
+      <div class="info-card">
+        <h2>Live Database Stats</h2>
+        <div class="stat-row"><span>Database</span><span class="stat-val">mrv2</span></div>
+        <div class="stat-row"><span>Total Profiles</span><span class="stat-val" id="stat-total">0</span></div>
+        <div class="stat-row"><span>Male / Female</span><span class="stat-val" id="stat-gender">0 / 0</span></div>
+        <div class="stat-row"><span>Next User_ID</span><span class="stat-val" id="stat-next">11130</span></div>
+      </div>
+
+      <p class="notice">
+        Changes you make via <strong>Sign Up</strong> or <strong>Admin Delete</strong> persist across reloads in your
+        browser. Click <strong>Live MySQL Tables</strong> above to inspect all 4 tables live!
+      </p>
+    </aside>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const STORAGE_KEY = "mrv_marriage_bureau_db_v1";
+      const ZODIAC_SIGNS = [
+        "Aries", "Taurus", "Leo", "Cancer", "Gemini", "Virgo",
+        "Libra", "Scorpio", "Sagittarius", "Capricon", "Aquarius", "Pisces"
+      ];
+      const DEMO_ADMIN = { id: 10001, name: "admin", password: "demo123" };
+
+      // Exact 20 seed records from dataaaa.csv + deterministic attributes matching M_B_querries.py
+      function buildSeedDatabase() {
+        const csvRows = [
+          [11110, "Yash", "Kumar", "Male"],
+          [11111, "Harsh", "Baghel", "Male"],
+          [11112, "Simram", "Chauhan", "Female"],
+          [11113, "Alia", "Singh", "Female"],
+          [11114, "Kartik", "Saxena", "Male"],
+          [11115, "Aakash", "Sharma", "Male"],
+          [11116, "Anika", "Gupta", "Female"],
+          [11117, "Deepak", "Sharma", "Male"],
+          [11118, "Deepika", "Jadon", "Female"],
+          [11119, "Kushbo", "Kumari", "Female"],
+          [11120, "kiara", "Chaudhary", "Female"],
+          [11121, "Raj", "Thakur", "Male"],
+          [11122, "Yognedra", "Saxena", "Male"],
+          [11123, "Amit", "Kumar", "Male"],
+          [11124, "Jhanvi", "Pandit", "Female"],
+          [11125, "Anuj", "Vardhan", "Male"],
+          [11126, "Braj", "Raj", "Male"],
+          [11127, "Raveena", "Gautam", "Female"],
+          [11128, "Kunal", "Pathak", "Male"],
+          [11129, "Aryan", "Singh", "Male"]
+        ];
+
+        const occupations = [
+          "Teacher", "Clerk", "Lawyer", "Doctor", "Engineer", "Accountant",
+          "Designer", "Loco_Pilot", "Architect", "Analyst", "Chef", "Pharmacist",
+          "Farmer", "Shopkeeper", "Businessman", "Technician", "Electrician", "Developer"
+        ];
+        const communities = ["Hindu", "Muslim", "Christian", "Buddhist", "Jain", "Sikh", "Parsi"];
+        const cities = [
+          "UP_Agra", "MP_Indore", "Maharashtra_Mumbai",
+          "Punjab_Bathinda", "TN_Chennai", "Uttarakhand_Nainital"
+        ];
+
+        const info1 = [];
+        const info2 = [];
+        const info3 = [];
+        const pass = [];
+
+        csvRows.forEach((row, idx) => {
+          const [id, first, last, gender] = row;
+          const email = `${first}${666 + idx}@gmail.com`;
+          const phone = String(9364752701 + idx);
+          const zIdx = (idx * 5 + 3) % ZODIAC_SIGNS.length;
+          const height = 156 + ((idx * 7) % 33);
+          const age = 22 + ((idx * 3) % 18);
+          const sal = `${2 + ((idx * 4) % 9)} lakh`;
+          const occ = occupations[(idx * 5) % occupations.length];
+          const comm = communities[(idx * 2) % communities.length];
+          const city = cities[(idx * 3) % cities.length];
+          const pw = first.slice(0, 2) + last.slice(-1) + last.slice(-2, -1);
+          const status = idx === 6 || idx === 14 ? "Divorced" : "Bachelor";
+
+          info1.push({ User_ID: id, First_Name: first, Last_Name: last, Gender: gender, Email: email, Phone: phone });
+          info2.push({ User_ID: id, Height_in_cm: height, Zodiac_Sign: ZODIAC_SIGNS[zIdx], Member_in_Family: 2 + (zIdx % 6) });
+          info3.push({ User_ID: id, Age: age, Occupation: occ, Annual_Salary: sal, Community: comm, state_city: city });
+          pass.push({ User_ID: id, password: pw, Status: status });
+        });
+
+        return { info1, info2, info3, pass };
+      }
+
+      let db = loadDB();
+
+      function loadDB() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed.info1 && parsed.info2 && parsed.info3 && parsed.pass) return parsed;
+          }
+        } catch (_) {}
+        const seed = buildSeedDatabase();
+        saveDB(seed);
+        return seed;
+      }
+
+      function saveDB(target) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(target || db));
+        } catch (_) {}
+      }
+
+      function getJoinedRecords() {
+        return db.info1.map((r1) => {
+          const r2 = db.info2.find((x) => x.User_ID === r1.User_ID) || {};
+          const r3 = db.info3.find((x) => x.User_ID === r1.User_ID) || {};
+          const rp = db.pass.find((x) => x.User_ID === r1.User_ID) || {};
+          return { ...r1, ...r2, ...r3, ...rp };
+        });
+      }
+
+      function getNextUserId() {
+        if (!db.pass.length) return 11110;
+        return Math.max(...db.pass.map((r) => r.User_ID)) + 1;
+      }
+
+      function escapeHTML(v) {
+        return String(v)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function updateStatsAndTables() {
+        const total = db.info1.length;
+        const males = db.info1.filter((r) => r.Gender.toLowerCase() === "male").length;
+        const females = db.info1.filter((r) => r.Gender.toLowerCase() === "female").length;
+        document.getElementById("stat-total").textContent = String(total);
+        document.getElementById("stat-gender").textContent = `${males} / ${females}`;
+        document.getElementById("stat-next").textContent = String(getNextUserId());
+
+        renderTable("info1", ["User_ID", "First_Name", "Last_Name", "Gender", "Email", "Phone"], db.info1);
+        renderTable("info2", ["User_ID", "Height_in_cm", "Zodiac_Sign", "Member_in_Family"], db.info2);
+        renderTable("info3", ["User_ID", "Age", "Occupation", "Annual_Salary", "Community", "state_city"], db.info3);
+        renderTable("pass", ["User_ID", "password", "Status"], db.pass);
+      }
+
+      function renderTable(name, cols, rows) {
+        const countEl = document.getElementById(`count-${name}`);
+        const table = document.getElementById(`table-${name}`);
+        if (countEl) countEl.textContent = `${rows.length} rows`;
+        if (!table) return;
+
+        const head = `<thead><tr>${cols.map((c) => `<th>${escapeHTML(c)}</th>`).join("")}</tr></thead>`;
+        const body = rows.length
+          ? `<tbody>${rows
+              .map((r) => `<tr>${cols.map((c) => `<td>${escapeHTML(r[c] ?? "")}</td>`).join("")}</tr>`)
+              .join("")}</tbody>`
+          : `<tbody><tr><td colspan="${cols.length}" style="color:#64748b">No records</td></tr></tbody>`;
+        table.innerHTML = head + body;
+      }
+
+      /* Terminal State Machine matching Marriage_Bureau.py */
+      const outputEl = document.getElementById("output");
+      const formEl = document.getElementById("terminal-form");
+      const inputEl = document.getElementById("terminal-input");
+      const promptEl = document.getElementById("prompt-label");
+      const pillEl = document.getElementById("state-pill");
+
+      let state = "MENU";
+      let temp = {};
+      let signupStep = 0;
+
+      const SIGNUP_STEPS = [
+        { key: "first", prompt: "Enter First name :", type: "text" },
+        { key: "last", prompt: "Enter Last name :", type: "text" },
+        { key: "gender", prompt: "Enter Gender [Male/Female] :", type: "gender" },
+        { key: "email", prompt: "Enter email_ID :", type: "text" },
+        { key: "phone", prompt: "Enter Phone number :", type: "number" },
+        { key: "height", prompt: "Enter height_in_cm :", type: "number" },
+        { key: "zodiac", prompt: "Enter Zodiac sign :", type: "text" },
+        { key: "members", prompt: "Enter member_in_family :", type: "number" },
+        { key: "age", prompt: "Enter age :", type: "number" },
+        { key: "occupation", prompt: "Enter occupation :", type: "text" },
+        { key: "salary", prompt: "Enter annual_salary in lakh :", type: "text" },
+        { key: "community", prompt: "Enter Community :", type: "text" },
+        { key: "state_city", prompt: "Enter your state_and_city :", type: "text" },
+        { key: "password", prompt: "Set your password :", type: "text" }
+      ];
+
+      function printLine(text, cls) {
+        const span = document.createElement("span");
+        if (cls) span.className = cls;
+        span.textContent = text + "\n";
+        outputEl.appendChild(span);
+        outputEl.scrollTop = outputEl.scrollHeight;
+      }
+
+      function setPrompt(label, pill) {
+        promptEl.textContent = label;
+        if (pill) pillEl.textContent = pill;
+      }
+
+      function printProfile(rec, idx, showPassword) {
+        printLine(`${idx} .`, "line-amber");
+        printLine(`User_ID          : ${rec.User_ID}`);
+        if (showPassword) printLine(`Password         : ${rec.password}`);
+        printLine(`First name       : ${rec.First_Name}`);
+        printLine(`Last name        : ${rec.Last_Name}`);
+        printLine(`Gender           : ${rec.Gender}`);
+        printLine(`Email            : ${rec.Email}`);
+        printLine(`Phone number     : ${rec.Phone}`);
+        printLine(`Height (cm)      : ${rec.Height_in_cm}`);
+        printLine(`Zodiac sign      : ${rec.Zodiac_Sign}`);
+        printLine(`Member in family : ${rec.Member_in_Family}`);
+        printLine(`Age              : ${rec.Age}`);
+        printLine(`Occupation       : ${rec.Occupation}`);
+        printLine(`Annual Salary    : ${rec.Annual_Salary}`);
+        printLine(`Community        : ${rec.Community}`);
+        printLine(`State_City       : ${rec.state_city}`);
+        printLine(`Status           : ${rec.Status}`);
+        printLine("--------------------------------------------------------------", "line-muted");
+      }
+
+      function showMainMenu() {
+        state = "MENU";
+        temp = {};
+        printLine("==============================================================", "line-accent");
+        printLine("WELCOME TO MAIN MENU", "line-accent");
+        printLine("  [1] To use as Administrator enter 1");
+        printLine("  [2] Existing user login enter 2");
+        printLine("  [3] To sign_up enter 3");
+        printLine("  [4] To help enter 4");
+        printLine("==============================================================", "line-accent");
+        setPrompt("Enter choice :", "MENU");
+      }
+
+      function handleInput(raw) {
+        const val = raw.trim();
+        printLine(`${promptEl.textContent} ${val}`, "line-input");
+
+        if (state === "MENU") {
+          if (val === "1") {
+            state = "ADMIN_ID";
+            temp = {};
+            printLine("---------------- Administrator Login ----------------", "line-accent");
+            printLine("(Demo hint: ID 10001 | Name: admin | Password: demo123)", "line-muted");
+            setPrompt("Enter admin_id :", "ADMIN LOGIN");
+          } else if (val === "2") {
+            state = "USER_ID";
+            temp = {};
+            printLine("--------------- Welcome to User Interface ---------------", "line-accent");
+            printLine("(Sample hint: User_ID 11110 / Password Yara  or  11112 / Sina)", "line-muted");
+            setPrompt("Enter user_id :", "USER LOGIN");
+          } else if (val === "3") {
+            state = "SIGNUP";
+            signupStep = 0;
+            temp = {};
+            printLine("-------------- Welcome to sign_up interface -------------", "line-accent");
+            setPrompt(SIGNUP_STEPS[0].prompt, "SIGN UP 1/14");
+          } else if (val === "4") {
+            printLine("");
+            printLine("            >>>>> MARRIAGE BUREAU <<<<<", "line-accent");
+            printLine("    ######## INTERMEDIATE COMPUTER SCIENCE PROJECT ########", "line-amber");
+            printLine("--------------------------------------------------------------", "line-muted");
+            printLine("                    ~~ ABOUT PROJECT ~~", "line-accent");
+            printLine("This project manages records of Bachelor or Divorced users.");
+            printLine("It connects to 4 relational MySQL tables (info1, info2, info3,");
+            printLine("pass) joined on User_ID to insert, search, display, and delete");
+            printLine("profiles. Use Menu [3] to sign up, [2] to view opposite-gender");
+            printLine("matches, or [1] for Admin view/delete.");
+            printLine("--------------------------------------------------------------", "line-muted");
+            printLine("Tip: Click 'Live MySQL Tables' above to see real-time updates!", "line-ok");
+            showMainMenu();
+          } else {
+            printLine("Invalid choice. Please enter 1, 2, 3, or 4.", "line-err");
+            showMainMenu();
+          }
+          return;
+        }
+
+        if (state === "ADMIN_ID") {
+          const parsed = Number(val);
+          if (!Number.isInteger(parsed)) {
+            printLine("Please enter a numeric admin_id.", "line-err");
+            return;
+          }
+          temp.adminId = parsed;
+          state = "ADMIN_NAME";
+          setPrompt("Enter admin_name :", "ADMIN LOGIN");
+          return;
+        }
+
+        if (state === "ADMIN_NAME") {
+          temp.adminName = val;
+          state = "ADMIN_PASS";
+          setPrompt("Enter password :", "ADMIN LOGIN");
+          return;
+        }
+
+        if (state === "ADMIN_PASS") {
+          if (
+            temp.adminId === DEMO_ADMIN.id &&
+            temp.adminName.toLowerCase() === DEMO_ADMIN.name &&
+            val === DEMO_ADMIN.password
+          ) {
+            printLine("- WELCOME TO ADMIN INTERFACE -", "line-ok");
+            printLine("  [*] To show all joined records enter *");
+            printLine("  [d] To delete a record across all 4 tables enter d");
+            printLine("  [m] Back to main menu");
+            state = "ADMIN_MENU";
+            setPrompt("Enter input (* / d / m) :", "ADMIN");
+          } else {
+            printLine("Please enter valid admin details (10001 / admin / demo123).", "line-err");
+            showMainMenu();
+          }
+          return;
+        }
+
+        if (state === "ADMIN_MENU") {
+          if (val === "*") {
+            const all = getJoinedRecords();
+            printLine(`ALL THE DATA STORED (${all.length} records):`, "line-accent");
+            printLine("--------------------------------------------------------------", "line-muted");
+            all.forEach((rec, i) => printProfile(rec, i + 1, true));
+            setPrompt("Enter input (* / d / m) :", "ADMIN");
+          } else if (val.toLowerCase() === "d") {
+            state = "ADMIN_DELETE";
+            printLine("TO DELETE A USER'S ID, ENTER THE User_ID BELOW:", "line-amber");
+            setPrompt("Enter user_id to delete :", "ADMIN DELETE");
+          } else if (val.toLowerCase() === "m") {
+            showMainMenu();
+          } else {
+            printLine("- invalid input - (enter *, d, or m)", "line-err");
+          }
+          return;
+        }
+
+        if (state === "ADMIN_DELETE") {
+          const ui = Number(val);
+          const exists = db.info1.some((r) => r.User_ID === ui);
+          if (!Number.isInteger(ui) || !exists) {
+            printLine(`User_ID ${val} not found.`, "line-err");
+          } else {
+            db.info1 = db.info1.filter((r) => r.User_ID !== ui);
+            db.info2 = db.info2.filter((r) => r.User_ID !== ui);
+            db.info3 = db.info3.filter((r) => r.User_ID !== ui);
+            db.pass = db.pass.filter((r) => r.User_ID !== ui);
+            saveDB();
+            updateStatsAndTables();
+            printLine(`${ui} user deleted from info1, info2, info3, and pass.`, "line-ok");
+          }
+          state = "ADMIN_MENU";
+          setPrompt("Enter input (* / d / m) :", "ADMIN");
+          return;
+        }
+
+        if (state === "USER_ID") {
+          const parsed = Number(val);
+          if (!Number.isInteger(parsed)) {
+            printLine("Please enter a valid numeric user_id.", "line-err");
+            return;
+          }
+          temp.userId = parsed;
+          state = "USER_PASS";
+          setPrompt("Enter password :", "USER LOGIN");
+          return;
+        }
+
+        if (state === "USER_PASS") {
+          const cred = db.pass.find((r) => r.User_ID === temp.userId && r.password === val);
+          if (!cred) {
+            printLine("Login failed. Check User_ID and password (case-sensitive).", "line-err");
+            showMainMenu();
+            return;
+          }
+          const user = db.info1.find((r) => r.User_ID === temp.userId);
+          printLine("Login successful!", "line-ok");
+          printLine(`    Welcome ${user.First_Name} ${user.Last_Name}`, "line-accent");
+          const targetGender = user.Gender.toLowerCase() === "male" ? "female" : "male";
+          const matches = getJoinedRecords().filter(
+            (r) => r.Gender.toLowerCase() === targetGender
+          );
+          printLine(`Total match results are: ${matches.length}`, "line-amber");
+          printLine("--------------------------------------------------------------", "line-muted");
+          matches.forEach((rec, i) => printProfile(rec, i + 1, false));
+          showMainMenu();
+          return;
+        }
+
+        if (state === "SIGNUP") {
+          const step = SIGNUP_STEPS[signupStep];
+          if (!val) {
+            printLine("Please enter a value.", "line-err");
+            return;
+          }
+          if (step.type === "number" && Number.isNaN(Number(val))) {
+            printLine("Please enter a valid number.", "line-err");
+            return;
+          }
+          if (step.type === "gender" && !["male", "female"].includes(val.toLowerCase())) {
+            printLine("Please enter Male or Female.", "line-err");
+            return;
+          }
+          temp[step.key] = step.type === "gender"
+            ? (val.toLowerCase() === "male" ? "Male" : "Female")
+            : val;
+
+          signupStep++;
+          if (signupStep === 6) {
+            printLine("Zodiac Signs: " + JSON.stringify(ZODIAC_SIGNS), "line-muted");
+          }
+          if (signupStep < SIGNUP_STEPS.length) {
+            setPrompt(SIGNUP_STEPS[signupStep].prompt, `SIGN UP ${signupStep + 1}/14`);
+            return;
+          }
+
+          // Commit across all 4 tables
+          const newId = getNextUserId();
+          db.info1.push({
+            User_ID: newId,
+            First_Name: temp.first,
+            Last_Name: temp.last,
+            Gender: temp.gender,
+            Email: temp.email,
+            Phone: temp.phone
+          });
+          db.info2.push({
+            User_ID: newId,
+            Height_in_cm: Number(temp.height),
+            Zodiac_Sign: temp.zodiac,
+            Member_in_Family: Number(temp.members)
+          });
+          db.info3.push({
+            User_ID: newId,
+            Age: Number(temp.age),
+            Occupation: temp.occupation,
+            Annual_Salary: temp.salary.toLowerCase().includes("lakh") ? temp.salary : `${temp.salary} lakh`,
+            Community: temp.community,
+            state_city: temp.state_city
+          });
+          db.pass.push({
+            User_ID: newId,
+            password: temp.password,
+            Status: "Bachelor"
+          });
+          saveDB();
+          updateStatsAndTables();
+          printLine("successfully user created!", "line-ok");
+          printLine(`Your User_ID is :-  ${newId}  (Password: ${temp.password})`, "line-amber");
+          printLine("Check 'Live MySQL Tables' above to see your new row across all 4 tables.", "line-muted");
+          showMainMenu();
+        }
+      }
+
+      formEl.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const val = inputEl.value;
+        inputEl.value = "";
+        handleInput(val);
+        inputEl.focus();
+      });
+
+      document.querySelectorAll("[data-quick]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const code = btn.dataset.quick;
+          if (code === "__CLEAR__") {
+            outputEl.textContent = "";
+            showMainMenu();
+          } else if (code === "__MENU__") {
+            showMainMenu();
+          } else {
+            if (state !== "MENU") showMainMenu();
+            handleInput(code);
+          }
+          inputEl.focus();
+        });
+      });
+
+      // Tabs: CLI Simulator vs Live MySQL Tables
+      const tabCli = document.getElementById("tab-cli");
+      const tabDb = document.getElementById("tab-db");
+      const cliView = document.getElementById("cli-view");
+      const dbView = document.getElementById("db-view");
+
+      tabCli.addEventListener("click", () => {
+        tabCli.classList.add("active");
+        tabDb.classList.remove("active");
+        cliView.hidden = false;
+        dbView.hidden = true;
+        inputEl.focus();
+      });
+
+      tabDb.addEventListener("click", () => {
+        tabDb.classList.add("active");
+        tabCli.classList.remove("active");
+        dbView.hidden = false;
+        cliView.hidden = true;
+        updateStatsAndTables();
+      });
+
+      document.getElementById("reset-db-btn").addEventListener("click", () => {
+        db = buildSeedDatabase();
+        saveDB();
+        updateStatsAndTables();
+        printLine("[Database reset to 20 original CSV seed records.]", "line-amber");
+      });
+
+      // Fix sample hint password for 11110 (Yash Kumar -> Ya + r + a = Yara)
+      updateStatsAndTables();
+      printLine("Python 3.11 | Interactive Web Simulation of Marriage_Bureau.py", "line-muted");
+      printLine("Connected to simulated MySQL database: mrv2 (4 tables, 20 starter records)", "line-ok");
+      showMainMenu();
+    })();
+  </script>
+</body>
+</html>

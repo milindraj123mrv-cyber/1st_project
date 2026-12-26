@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Milind Raj Vardhan — Chemical Science &amp; Tech | NIT Patna</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f14' stroke='%232dd4bf' stroke-width='4'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Arial,sans-serif' font-size='22' font-weight='700' fill='%232dd4bf'%3EMRV%3C/text%3E%3C/svg%3E" />
+  <meta
+    name="description"
+    content="Personal portfolio of Milind Raj Vardhan, a 1st-year 5-year Dual Degree Chemical Science and Technology student at NIT Patna and member of the Web &amp; Coding Club."
+  />
+
+  <!-- Google Fonts: Space Grotesk (display), Inter (body), JetBrains Mono (labels/code) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Top Navigation -->
+  <header class="site-header" id="header">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" aria-label="Back to top">
+        <span class="brand-badge" aria-hidden="true">
+          <span class="brand-num">01</span>
+          <span class="brand-sym" id="brand-symbol">MRV</span>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name" id="nav-name">Milind Raj Vardhan</span>
+          <span class="brand-sub">NIT Patna &middot; WCC</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#journey" class="nav-link">Journey</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="fx-toggle-btn active"
+          id="effects-toggle"
+          aria-pressed="true"
+          aria-label="Turn transitions off"
+          title="Turn transitions ON or OFF"
+        >
+          <span class="fx-dot" aria-hidden="true"></span>
+          <span class="fx-label" id="effects-label">FX ON</span>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn"
+          id="theme-toggle"
+          aria-label="Switch to light mode"
+          title="Toggle light / dark theme"
+        >
+          <!-- Sun icon (shown in dark mode) -->
+          <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn menu-toggle"
+          id="menu-toggle"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="nav-links"
+        >
+          <svg class="icon icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+          <svg class="icon icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero Section -->
+    <section class="hero" id="home" aria-label="Introduction">
+      <canvas class="hero-canvas" id="molecular-canvas" aria-hidden="true"></canvas>
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="status-pill reveal">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="hero-status">NIT Patna &middot; CST Dual Degree &middot; WCC (Team Native)</span>
+          </p>
+
+          <h1 class="hero-title reveal">
+            Hi, I&rsquo;m <span class="accent-text" id="hero-name">Milind Raj Vardhan</span>.<br />
+            Student &amp; <span class="underline-accent">developer</span> in the making.
+          </h1>
+
+          <p class="hero-subtitle reveal" id="hero-subtitle">
+            Originally from Aligarh, Uttar Pradesh — pursuing a 5-year Dual Degree in Chemical Science &amp; Technology at NIT Patna. Active in Team Native (App Development) at the Web &amp; Coding Club and a member of Sankalp (NSS NIT Patna).
+          </p>
+
+          <div class="hero-typed reveal" aria-live="polite">
+            <span class="mono-prompt" aria-hidden="true">&gt;</span>
+            <span class="typed-label">Currently exploring:</span>
+            <span class="typed-word" id="typed-word">HTML, CSS &amp; JavaScript</span>
+            <span class="typed-cursor" aria-hidden="true">|</span>
+          </div>
+
+          <div class="hero-cta reveal">
+            <a href="#projects" class="btn btn-primary">
+              Explore Projects
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7"></path>
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+          </div>
+
+          <div class="hero-socials reveal" id="hero-socials" aria-label="Social links">
+            <!-- Populated by script.js from js/data.js -->
+          </div>
+        </div>
+
+        <!-- Rotatable 3D Profile Card (Drag to spin, Flip for back) -->
+        <aside class="hero-visual reveal" aria-label="Rotatable student profile card">
+          <div class="card-stage">
+            <div class="element-card-3d" id="hero-element-card">
+              <!-- FRONT FACE -->
+              <div class="element-card element-face element-front">
+                <div class="element-card-top">
+                  <span class="element-atomic">01 &middot; NITP</span>
+                  <span class="element-mass" id="card-batch">2026&ndash;2031</span>
+                </div>
+
+                <div class="element-center">
+                  <div class="element-avatar-wrap">
+                    <button
+                      type="button"
+                      class="element-avatar-btn"
+                      id="card-avatar-btn"
+                      aria-label="Enlarge profile photo of Milind Raj Vardhan"
+                      title="Click to enlarge photo"
+                    >
+                      <img
+                        src="assets/profile.jpg"
+                        alt="Milind Raj Vardhan"
+                        class="element-avatar"
+                        id="card-avatar"
+                        draggable="false"
+                      />
+                    </button>
+                    <span class="element-symbol-chip" id="card-symbol" aria-hidden="true">MRV</span>
+                  </div>
+                  <a href="summary.html" class="element-title element-title-link" id="card-name" title="Click to open full portfolio summary" draggable="false">
+                    Milind Raj Vardhan
+                  </a>
+                  <span class="element-summary-hint" aria-hidden="true">Click name for summary &rarr;</span>
+                  <span class="element-role" id="card-role">WCC &middot; Team Native (App Dev)</span>
+                </div>
+
+                <div class="element-divider" aria-hidden="true"></div>
+
+                <dl class="element-meta">
+                  <div>
+                    <dt>Dept.</dt>
+                    <dd id="card-dept">Chemical Science &amp; Tech</dd>
+                  </div>
+                  <div>
+                    <dt>Year</dt>
+                    <dd id="card-year">1st Year (Dual Degree)</dd>
+                  </div>
+                  <div>
+                    <dt>Clubs</dt>
+                    <dd class="element-club-dd">
+                      <img src="assets/wcc-logo.png" alt="Web &amp; Coding Club logo" class="card-wcc-logo" title="Web &amp; Coding Club · Team Native" draggable="false" />
+                      <img src="assets/sankalp-logo.jpg" alt="Sankalp logo" class="card-sankalp-logo" title="Sankalp — Ghar Ghar Shiksha Ka" draggable="false" />
+                      <span>WCC &middot; Sankalp</span>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Base</dt>
+                    <dd id="card-location">Patna, Bihar</dd>
+                  </div>
+                </dl>
+              </div>
+
+              <!-- BACK FACE -->
+              <div class="element-card element-face element-back">
+                <div class="element-card-top">
+                  <span class="element-atomic">MRV &middot; ID</span>
+                  <span class="element-mass">NIT PATNA</span>
+                </div>
+
+                <div class="back-body">
+                  <p class="back-heading">Quick Highlights</p>
+                  <div class="back-scores">
+                    <div class="back-score-item">
+                      <span class="back-score-val">94.4%</span>
+                      <span class="back-score-lbl">High School</span>
+                    </div>
+                    <div class="back-score-item">
+                      <span class="back-score-val">89.4%</span>
+                      <span class="back-score-lbl">Intermediate</span>
+                    </div>
+                    <div class="back-score-item">
+                      <span class="back-score-val">7.95</span>
+                      <span class="back-score-lbl">Sem 1 CGPA</span>
+                    </div>
+                  </div>
+
+                  <div class="back-logos">
+                    <div class="back-logo-pill">
+                      <img src="assets/wcc-logo.png" alt="Web &amp; Coding Club logo" class="card-wcc-logo" draggable="false" />
+                      <span>Team Native &middot; App Dev</span>
+                    </div>
+                    <div class="back-logo-pill">
+                      <img src="assets/sankalp-logo.jpg" alt="Sankalp logo" class="card-sankalp-logo" draggable="false" />
+                      <span>Sankalp &middot; NSS NITP</span>
+                    </div>
+                  </div>
+
+                  <div class="back-tags">
+                    <span class="tag">C</span>
+                    <span class="tag">HTML</span>
+                    <span class="tag">CSS</span>
+                    <span class="tag">JS</span>
+                    <span class="tag">Python</span>
+                    <span class="tag">MySQL</span>
+                  </div>
+
+                  <a href="summary.html" class="btn btn-primary btn-sm back-summary-btn" draggable="false">
+                    Open Full Summary &rarr;
+                  </a>
+                  <p class="back-email">milindraj123mrv@gmail.com</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-controls" aria-label="Profile card rotation controls">
+              <button type="button" class="card-ctrl-btn" id="card-flip-btn" title="Flip card to front or back">
+                &#8635; Flip Card
+              </button>
+              <button type="button" class="card-ctrl-btn" id="card-reset-btn" title="Reset card angle">
+                Reset
+              </button>
+              <span class="card-drag-hint">Drag to rotate 360&deg;</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <a href="#about" class="scroll-cue" aria-label="Scroll to About section">
+        <span class="scroll-cue-line" aria-hidden="true"></span>
+        <span>Scroll</span>
+      </a>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-kicker">01 &middot; About Me</p>
+          <h2 class="section-title">Curious by training, builder by habit.</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-copy reveal" id="about-copy">
+            <!-- Populated by script.js -->
+          </div>
+
+          <div class="about-facts reveal" id="about-facts">
+            <!-- Populated by script.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section: Periodic Tech Table -->
+    <section class="section section-alt" id="skills">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-kicker">02 &middot; Skills &amp; Academics</p>
+          <h2 class="section-title">What I&rsquo;ve learned &amp; what I study.</h2>
+          <p class="section-desc">
+            A filterable overview of my programming &amp; development skills alongside core academic subjects from my degree. Select any tile for details.
+          </p>
+        </div>
+
+        <div class="filter-bar reveal" role="tablist" aria-label="Filter skills by category" id="skill-filters">
+          <button type="button" class="filter-btn active" role="tab" aria-selected="true" data-filter="all">All</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="web">Web</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="programming">Programming</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="tools">Tools</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="science">Core CST</button>
+        </div>
+
+        <div class="periodic-grid reveal" id="skills-grid" aria-live="polite">
+          <!-- Populated by script.js -->
+        </div>
+
+        <div class="inspector-bar reveal" id="skill-inspector" aria-live="polite">
+          <div class="inspector-badge">
+            <span class="inspector-num" id="insp-num">01</span>
+            <span class="inspector-sym" id="insp-sym">Ht</span>
+          </div>
+          <div class="inspector-info">
+            <div class="inspector-head">
+              <h3 id="insp-name">HTML</h3>
+              <span class="inspector-tag" id="insp-cat">Web</span>
+              <span class="inspector-level" id="insp-level">Comfortable</span>
+            </div>
+            <p id="insp-desc">Select any element tile above to see details about how I use it in projects, club tasks, and coursework.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-kicker">03 &middot; Selected Work</p>
+          <h2 class="section-title">Projects I&rsquo;ve built.</h2>
+          <p class="section-desc">
+            Real projects from Intermediate Computer Science and my journey at NIT Patna &amp; Web &amp; Coding Club. Select any card to view details, highlights, and structure.
+          </p>
+        </div>
+
+        <div class="filter-bar reveal" role="tablist" aria-label="Filter projects by category" id="project-filters">
+          <button type="button" class="filter-btn active" role="tab" aria-selected="true" data-filter="all">All</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="python-sql">Python &amp; SQL</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="web">Web Dev</button>
+        </div>
+
+        <div class="projects-grid reveal" id="projects-grid" aria-live="polite">
+          <!-- Populated by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Journey / Timeline Section -->
+    <section class="section section-alt" id="journey">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-kicker">04 &middot; Journey</p>
+          <h2 class="section-title">Milestones so far &amp; what&rsquo;s next.</h2>
+        </div>
+
+        <ol class="timeline reveal" id="timeline">
+          <!-- Populated by script.js -->
+        </ol>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-kicker">05 &middot; Contact</p>
+          <h2 class="section-title">Let&rsquo;s build something together.</h2>
+          <p class="section-desc">
+            Open to collaborating on Web &amp; Coding Club projects, hackathons, or connecting with fellow students at NIT Patna.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info reveal">
+            <div class="contact-card">
+              <p class="contact-card-label">Direct Email</p>
+              <a href="mailto:milindraj123mrv@gmail.com" class="contact-email" id="contact-email">milindraj123mrv@gmail.com</a>
+              <div class="contact-card-actions">
+                <button type="button" class="btn btn-secondary btn-sm" id="copy-email-btn">
+                  Copy Email
+                </button>
+                <a href="mailto:milindraj123mrv@gmail.com" class="btn btn-ghost btn-sm" id="mailto-btn">
+                  Open Mail App
+                </a>
+              </div>
+            </div>
+
+            <div class="contact-card">
+              <p class="contact-card-label">Find Me Online</p>
+              <div class="social-list" id="contact-socials">
+                <!-- Populated by script.js -->
+              </div>
+            </div>
+          </div>
+
+          <form
+            class="contact-form reveal"
+            id="contact-form"
+            action="https://formsubmit.co/milindraj123mrv@gmail.com"
+            method="POST"
+            novalidate
+          >
+            <!-- FormSubmit hidden configuration -->
+            <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <input type="hidden" name="_template" value="table" />
+            <input type="hidden" name="_captcha" value="false" />
+            <div class="form-row">
+              <div class="field">
+                <label for="name-input">Your Name</label>
+                <input
+                  type="text"
+                  id="name-input"
+                  name="name"
+                  placeholder="e.g. Aarav Singh"
+                  autocomplete="name"
+                  required
+                />
+                <span class="field-error" id="name-error" role="alert"></span>
+              </div>
+              <div class="field">
+                <label for="email-input">Email Address</label>
+                <input
+                  type="email"
+                  id="email-input"
+                  name="email"
+                  placeholder="you@example.com"
+                  autocomplete="email"
+                  required
+                />
+                <span class="field-error" id="email-error" role="alert"></span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="subject-input">Subject</label>
+              <input
+                type="text"
+                id="subject-input"
+                name="subject"
+                placeholder="Collaboration, club project, or just saying hi"
+                required
+              />
+              <span class="field-error" id="subject-error" role="alert"></span>
+            </div>
+
+            <div class="field">
+              <div class="label-row">
+                <label for="message-input">Message</label>
+                <span class="char-count" id="char-count">0 / 500</span>
+              </div>
+              <textarea
+                id="message-input"
+                name="message"
+                rows="5"
+                maxlength="500"
+                placeholder="Write a short message..."
+                required
+              ></textarea>
+              <span class="field-error" id="message-error" role="alert"></span>
+            </div>
+
+            <div class="form-footer">
+              <button type="submit" class="btn btn-primary" id="contact-submit-btn">
+                <span id="contact-submit-label">Send Message</span>
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 2L11 13"></path>
+                  <path d="M22 2l-7 20-4-9-9-4 20-7z"></path>
+                </svg>
+              </button>
+              <p class="form-note">Sends directly to <strong>milindraj123mrv@gmail.com</strong> via FormSubmit.</p>
+            </div>
+
+            <div class="form-success" id="form-success" role="status" hidden>
+              <p id="form-status-text"></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">
+        &copy; <span id="current-year">2026</span> <span id="footer-name">Milind Raj Vardhan</span> &middot; Built with HTML, CSS &amp; JavaScript &middot; NIT Patna
+      </p>
+      <a href="#home" class="back-to-top" aria-label="Back to top">
+        Back to top &uarr;
+      </a>
+    </div>
+  </footer>
+
+  <!-- Project Details Modal -->
+  <div class="modal-backdrop" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <p class="modal-kicker" id="modal-category">Web Dev</p>
+          <h3 class="modal-title" id="modal-title">Project Title</h3>
+        </div>
+        <button type="button" class="icon-btn" id="modal-close" aria-label="Close project details">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-preview" id="modal-preview"></div>
+
+      <div class="modal-body">
+        <p class="modal-summary" id="modal-summary"></p>
+
+        <div class="modal-section">
+          <h4>Highlights</h4>
+          <ul class="modal-list" id="modal-highlights"></ul>
+        </div>
+
+        <div class="modal-section" id="modal-schema-wrap" hidden>
+          <h4 id="modal-schema-title">Database Schema &amp; Structure</h4>
+          <pre class="schema-block"><code id="modal-schema"></code></pre>
+        </div>
+
+        <div class="modal-section">
+          <h4>Built With</h4>
+          <div class="tag-list" id="modal-tags"></div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <a href="#" class="btn btn-primary btn-sm" id="modal-live" target="_blank" rel="noopener noreferrer">
+          Live Demo
+        </a>
+        <a href="#" class="btn btn-secondary btn-sm" id="modal-code" target="_blank" rel="noopener noreferrer">
+          Source Code
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- School Certificates Viewer Modal -->
+  <div class="modal-backdrop" id="certs-modal" role="dialog" aria-modal="true" aria-labelledby="certs-modal-title" hidden>
+    <div class="modal-dialog certs-dialog">
+      <div class="modal-header">
+        <div>
+          <p class="modal-kicker" id="certs-modal-kicker">Certificates</p>
+          <h3 class="modal-title" id="certs-modal-title">School Certificates</h3>
+          <p class="certs-modal-sub" id="certs-modal-sub"></p>
+        </div>
+        <button type="button" class="icon-btn" id="certs-modal-close" aria-label="Close certificates viewer">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="certs-filter-bar" id="certs-filter-bar" role="tablist" aria-label="Filter certificates by class"></div>
+
+      <div class="certs-modal-body" id="certs-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Image Lightbox Modal -->
+  <div class="modal-backdrop lightbox-backdrop" id="image-lightbox" role="dialog" aria-modal="true" aria-label="Full size photo preview" hidden>
+    <div class="lightbox-dialog">
+      <button type="button" class="icon-btn lightbox-close" id="lightbox-close" aria-label="Close photo preview">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18"></path>
+        </svg>
+      </button>
+      <div class="lightbox-stage">
+        <img src="" alt="" class="lightbox-img" id="lightbox-img" />
+        <img src="assets/profile-blink.jpg" alt="" class="lightbox-img lightbox-expr-layer" id="lightbox-blink" aria-hidden="true" hidden />
+      </div>
+      <div class="lightbox-footer">
+        <p class="lightbox-caption" id="lightbox-caption"></p>
+        <button type="button" class="card-ctrl-btn" id="lightbox-replay-btn" hidden>&#8635; Replay</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Summary Template -> Arrow Launch Transition Overlay -->
+  <div class="arrow-overlay" id="arrow-overlay" aria-hidden="true" hidden>
+    <canvas class="arrow-canvas" id="arrow-canvas"></canvas>
+    <div class="arrow-actor" id="arrow-actor">
+      <div class="arrow-card-shell" id="arrow-card-shell">
+        <span class="arrow-card-chip">MRV</span>
+        <span class="arrow-card-line"></span>
+        <span class="arrow-card-line short"></span>
+        <span class="arrow-card-line"></span>
+      </div>
+      <svg class="arrow-svg" id="arrow-svg" viewBox="0 0 180 64" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="arrowGrad" x1="0" y1="32" x2="180" y2="32" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.2" />
+            <stop offset="55%" stop-color="#2dd4bf" />
+            <stop offset="100%" stop-color="#f8fafc" />
+          </linearGradient>
+        </defs>
+        <path d="M12 22 L38 32 L12 42 L24 32 Z" fill="#38bdf8" opacity="0.85" />
+        <line x1="22" y1="32" x2="132" y2="32" stroke="url(#arrowGrad)" stroke-width="6" stroke-linecap="round" />
+        <polygon points="122,12 174,32 122,52 134,32" fill="#f8fafc" stroke="#2dd4bf" stroke-width="2" />
+      </svg>
+    </div>
+    <div class="arrow-impact-flash" id="arrow-impact-flash"></div>
+  </div>
+
+  <!-- Scroll Boundary Weather Transitions: Flood (Bottom) & Sun Shining (Top) -->
+  <canvas class="flood-canvas" id="flood-canvas" aria-hidden="true" hidden></canvas>
+  <div class="sun-overlay" id="sun-overlay" aria-hidden="true" hidden>
+    <div class="sun-sky-wash"></div>
+    <div class="sun-rays"></div>
+    <div class="sun-disc-wrap">
+      <div class="sun-corona"></div>
+      <div class="sun-disc"></div>
+    </div>
+    <div class="sun-flare flare-1"></div>
+    <div class="sun-flare flare-2"></div>
+    <div class="sun-flare flare-3"></div>
+    <canvas class="sun-canvas" id="sun-canvas"></canvas>
+  </div>
+
+  <!-- Section Transition Rain Canvas -->
+  <canvas class="section-rain-canvas" id="section-rain-canvas" aria-hidden="true"></canvas>
+
+  <!-- Storm Flip Transition Overlay -->
+  <div class="storm-overlay" id="storm-overlay" aria-hidden="true" hidden>
+    <div class="storm-flash" id="storm-flash"></div>
+    <canvas class="storm-canvas" id="storm-canvas"></canvas>
+  </div>
+
+  <!-- Chemical Reaction Theme Transition Overlay -->
+  <div class="reaction-overlay" id="reaction-overlay" aria-hidden="true" hidden>
+    <div class="reaction-wave" id="reaction-wave"></div>
+    <canvas class="reaction-canvas" id="reaction-canvas"></canvas>
+    <div class="reaction-badge" id="reaction-badge"></div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Editable student data (loaded first so script.js works directly on file:// too) -->
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
