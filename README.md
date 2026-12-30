@@ -1,8 +1,17 @@
 # Milind Raj Vardhan (MRV) — Portfolio Website
 
+[![Run Live Website — 1-Click Launch](https://img.shields.io/badge/%E2%96%B6%20Run%20Live%20Website-1--Click%20Launch-2dd4bf?style=for-the-badge)](https://milindraj123mrv-cyber.github.io/1st_project/)
+
+> **Single-click to run on any computer or phone in any browser (no setup or downloads required):**
+> **[https://milindraj123mrv-cyber.github.io/1st_project/](https://milindraj123mrv-cyber.github.io/1st_project/)**
+
+* **Main Portfolio:** [Open Portfolio](https://milindraj123mrv-cyber.github.io/1st_project/)
+* **Printable Summary Sheet:** [Open Summary](https://milindraj123mrv-cyber.github.io/1st_project/summary.html)
+* **Marriage Bureau Online Simulator:** [Run Online Demo](https://milindraj123mrv-cyber.github.io/1st_project/marriage-bureau.html)
+
 A responsive personal portfolio built with pure **HTML, CSS, and JavaScript** for **Milind Raj Vardhan**, a 1st-year **5-Year Dual Degree (2026–2031)** student in **Chemical Science & Technology** at **NIT Patna**, member of **Team Native (App Development)** at the **Web & Coding Club**, and member of **Sankalp (Ghar Ghar Shiksha Ka — NSS NIT Patna)**.
 
-No frameworks or build step required — open `index.html` directly in any browser or deploy straight to GitHub Pages.
+No frameworks or build step required — run it online in one click above, or open `index.html` directly in any browser.
 
 ## Pages & Features
 
@@ -47,8 +56,12 @@ nit-patna-portfolio/
 2. Submit one test message through the contact form.
 3. Open `milindraj123mrv@gmail.com`, find the **FormSubmit** email, and click **Activate Form** once.
 
-## Deploying on GitHub Pages
+## Live Hosting (GitHub Pages)
 
-1. Push the contents of `nit-patna-portfolio/` to a GitHub repository (e.g., `portfolio`).
-2. Go to **Settings → Pages → Build and deployment → Source: Deploy from a branch** → select `main` and `/ (root)`.
-3. Share your live link at `https://milindraj123mrv-cyber.github.io/<repo-name>/`.
+This repository is published with **GitHub Pages** from the `my-new-branch` branch (`/ (root)`). Any push to `my-new-branch` updates the live website automatically at:
+
+- **Live Portfolio:** `https://milindraj123mrv-cyber.github.io/1st_project/`
+- **Summary Sheet:** `https://milindraj123mrv-cyber.github.io/1st_project/summary.html`
+- **Marriage Bureau Demo:** `https://milindraj123mrv-cyber.github.io/1st_project/marriage-bureau.html`
+
+You can also run it offline on any computer by downloading the repository and opening `index.html` in any browser.

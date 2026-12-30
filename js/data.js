@@ -272,7 +272,7 @@ MySQL Tables (joined on User_ID PK):
       ],
       tags: ["HTML", "CSS", "JavaScript", "Canvas API"],
       liveUrl: "#home",
-      codeUrl: "https://github.com/milindraj123mrv-cyber"
+      codeUrl: "https://github.com/milindraj123mrv-cyber/1st_project"
     }
   ],
 
